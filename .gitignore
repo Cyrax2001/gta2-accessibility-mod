@@ -1,0 +1,29 @@
+# Build outputs
+build/
+dist/
+out/
+*.obj
+*.o
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.zip
+
+# Dependencies & local caches (never commit SDKs or copyrighted game files)
+deps/
+redist/
+.xwin-cache/
+gta2/
+
+# Runtime logs
+*.log
+
+# IDE / OS
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store

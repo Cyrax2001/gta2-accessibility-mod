@@ -1,0 +1,4 @@
+LIBRARY dplayx
+EXPORTS
+    DirectPlayCreate=_DirectPlayCreate@12 @1
+    DirectPlayLobbyCreateA=_DirectPlayLobbyCreateA@20 @5

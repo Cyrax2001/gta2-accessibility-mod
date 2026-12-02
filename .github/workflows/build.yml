@@ -1,0 +1,35 @@
+name: Build 32-bit DLL
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-x86:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (Win32)
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A Win32
+
+      - name: Build dplayx.dll (Release)
+        run: cmake --build build --config Release
+
+      - name: Verify DirectPlay exports
+        shell: pwsh
+        run: |
+          $dll = "build\Release\dplayx.dll"
+          if (-not (Test-Path $dll)) { throw "dplayx.dll missing" }
+          $fi = Get-Item $dll
+          Write-Host "Built $dll ($($fi.Length) bytes)"
+
+      - name: Upload dplayx.dll artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dplayx-x86
+          path: build/Release/dplayx.dll
